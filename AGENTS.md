@@ -24,3 +24,21 @@ TanStack Start app (React 19 + Vite + Tailwind v4 + shadcn/ui). Single package â
 - Tailwind v4: CSS-first config in `src/styles.css`; no `tailwind.config.js` (the path in `components.json` is unused).
 - TypeScript is strict with `verbatimModuleSyntax` â€” type-only imports must use `import type`; `noUnusedLocals`/`noUnusedParameters` are on.
 - No CI workflows or pre-commit hooks; default branch is `master`.
+
+## UI/UX Design Principles
+
+- Prioritize visual quality and design consistency.
+- Avoid generic AI-generated website aesthetics.
+- Follow modern editorial and Swiss design principles.
+- Use consistent typography, spacing, and visual hierarchy.
+- Prefer whitespace over unnecessary decorative elements.
+- Create responsive layouts for all screen sizes.
+- Use subtle and meaningful animations.
+- Ensure accessibility and usability.
+- Reuse shadcn/ui components when appropriate.
+- Customize components to match the established design system.
+- Do not use components simply because they are available.
+- Prioritize design quality over the quantity of UI elements.
+
+Before implementing a page, establish its visual direction
+and ensure all components follow the same design language.
