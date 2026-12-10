@@ -5,6 +5,9 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import '../styles.css'
 
+import { Navbar } from '@/components/layout/navbar'
+import { Footer } from '@/components/layout/footer'
+
 export const Route = createRootRoute({
   component: RootComponent,
 })
@@ -12,18 +15,30 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <>
-      <Outlet />
-      <TanStackDevtools
-        config={{
-          position: 'bottom-right',
-        }}
-        plugins={[
-          {
-            name: 'TanStack Router',
-            render: <TanStackRouterDevtoolsPanel />,
-          },
-        ]}
-      />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:text-foreground"
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main">
+        <Outlet />
+      </main>
+      <Footer />
+      {import.meta.env.DEV ? (
+        <TanStackDevtools
+          config={{
+            position: 'bottom-right',
+          }}
+          plugins={[
+            {
+              name: 'TanStack Router',
+              render: <TanStackRouterDevtoolsPanel />,
+            },
+          ]}
+        />
+      ) : null}
     </>
   )
 }
