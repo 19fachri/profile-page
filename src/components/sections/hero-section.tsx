@@ -102,7 +102,7 @@ export function HeroSection() {
                 <FigureRow
                   index="06"
                   title="aws ec2"
-                  note="docker · cloudwatch"
+                  note="docker · rds · s3"
                 />
                 <FigureRow
                   index="07"

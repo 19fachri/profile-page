@@ -38,12 +38,14 @@ export function AboutSection() {
                 cloud infrastructure, and production deployment.
               </p>
               <p>
-                I&rsquo;ve built backend solutions across SaaS, AI-powered
-                automation, car rental, e-commerce, healthcare, and community
-                platforms — and stayed with them in production: AWS EC2, Nginx,
-                domain configuration, SSL certificates, monitoring, and
-                day-to-day maintenance. I care about software that doesn&rsquo;t
-                just work in a demo, but holds up in operations.
+                I&rsquo;ve built backends for multi-tenant SaaS, AI/LLM-powered
+                automation, marketplaces, and e-commerce, with depth in
+                event-driven pipelines (RabbitMQ), Go concurrency patterns, and
+                payment integrations (Stripe, Paddle, APS) — and stayed with
+                them in production: AWS EC2, RDS, S3, Nginx, SSL, Docker, CI/CD,
+                monitoring, and day-to-day maintenance. I care about software
+                that doesn&rsquo;t just work in a demo, but holds up in
+                operations.
               </p>
               <p>
                 Given a problem, I like to start underneath it — what the

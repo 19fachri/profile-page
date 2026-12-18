@@ -120,11 +120,7 @@ export function ProjectsSection() {
                 <FigureRow index="02" title="secrets" note="infisical" />
                 <FigureRow index="03" title="release" note="aws ec2" />
                 <FigureRow index="04" title="serve" note="nginx · ssl" />
-                <FigureRow
-                  index="05"
-                  title="monitor"
-                  note="cloudwatch · posthog"
-                />
+                <FigureRow index="05" title="monitor" note="otel · ci checks" />
               </FigurePanel>
             </div>
           </div>

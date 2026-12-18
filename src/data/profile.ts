@@ -2,8 +2,7 @@ export const profile = {
   name: 'Fachri',
   fullName: 'Isni Fachri Rizal',
   title: 'Backend Software Engineer',
-  positioning:
-    'Backend Development · System Architecture · API Integrations · AWS Infrastructure',
+  positioning: 'Golang · System Architecture · AWS Infrastructure',
   tagline:
     'Building Reliable Software Systems, From Architecture to Production.',
   location: 'Sumbawa Besar, West Nusa Tenggara, Indonesia',

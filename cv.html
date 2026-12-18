@@ -30,27 +30,25 @@ h2 {
   padding-bottom: 5px; margin: 0 0 9px;
 }
 h3 { font-size: 10pt; color: #263d4d; margin: 0; }
+h4 { font-size: 9.5pt; color: #263d4d; margin: 0 0 2px; }
 p { margin: 4px 0 6px; }
 ul { margin: 5px 0 0; padding-left: 18px; }
-li { margin-bottom: 3px; }
+li { margin-bottom: 2px; }
 .meta { color: #657781; font-size: 8.8pt; margin: 2px 0 5px; }
-.entry, .project, .education { margin-bottom: 12px; }
-.skills {
-  display: grid; grid-template-columns: 135px 1fr; gap: 5px 10px;
-}
-.skill-label { font-weight: bold; color: #344e5e; }
-.project-link { font-size: 8.8pt; margin-left: 5px; }
+.entry, .education { margin-bottom: 14px; }
+.sub-project { margin: 0 0 14px; }
+.entry > .sub-project:last-child { margin-bottom: 0; }
+.project-link { font-size: 8.8pt; margin-left: 5px; overflow-wrap: anywhere; }
 .project-desc { margin-top: 3px; }
 @media print {
   body { background: white; font-size: 9pt; }
   .page { max-width: none; margin: 0; padding: 0; box-shadow: none; }
   a { color: inherit; }
-  section, .entry, .project, .education { break-inside: avoid; }
+  #experience { break-before: page; }
+  .entry-start, .sub-project, .education { break-inside: avoid; }
 }
 @media(max-width:650px) {
   .page { margin: 0; padding: 24px 19px; }
-  .skills { grid-template-columns: 1fr; gap: 2px; }
-  .skill-label { margin-top: 6px; }
 }
 </style>
 </head>
@@ -61,13 +59,15 @@ li { margin-bottom: 3px; }
   <h1>ISNI FACHRI RIZAL</h1>
   <div class="headline">Backend Software Engineer</div>
   <div class="headline-sub">Golang | System Architecture | AWS Infrastructure</div>
-  <div class="headline-sub-light">End-to-end backend development · Database design · API integrations · Cloud deployment · Production operations</div>
+  <div class="headline-sub-light">End-to-end backend development, database design, API integrations, cloud deployment, production operations</div>
   <div class="contact">
     Sumbawa Besar, West Nusa Tenggara, Indonesia<br>
     <a href="mailto:isnifachririzal@gmail.com">isnifachririzal@gmail.com</a>
     &nbsp;|&nbsp; +62 819-1717-1590<br>
+    <a href="https://fachri.pages.dev/">https://fachri.pages.dev/</a>
+    &nbsp;|&nbsp;
     <a href="https://www.linkedin.com/in/isni-fachri-rizal-952108155">
-      LinkedIn Profile
+      https://www.linkedin.com/in/isni-fachri-rizal-952108155
     </a>
   </div>
 </header>
@@ -75,96 +75,438 @@ li { margin-bottom: 3px; }
 <section>
   <h2>Professional Summary</h2>
   <p>
-    Backend Software Engineer specializing in Golang, with hands-on
-    experience designing, developing, and deploying backend systems
-    from the ground up. Capable of managing the complete backend
-    engineering lifecycle, from system architecture and database design
-    to API development, third-party integrations, cloud infrastructure,
-    and production deployment.
+    Backend Software Engineer specializing in Golang, with experience
+    taking backend systems from the ground up to production, covering
+    architecture, database design, API development, third-party
+    integrations, event-driven systems, cloud infrastructure, and
+    ongoing maintenance.
   </p>
   <p>
-    Experienced in building backend solutions for SaaS, AI-powered
-    automation, car rental, e-commerce, healthcare, and community
-    platforms. Hands-on with AWS EC2, Nginx, domain configuration,
-    SSL certificates, and production maintenance. Focused on building
-    reliable backend services and delivering complete software solutions.
+    Built backends for multi-tenant SaaS, AI/LLM-powered automation,
+    marketplaces, and e-commerce, with depth in event-driven pipelines
+    (RabbitMQ), Go concurrency patterns, payment integrations (Stripe,
+    Paddle, APS), and AWS production infrastructure (EC2, RDS, S3,
+    Nginx, SSL, Docker, CI/CD).
   </p>
 </section>
 
 <section>
   <h2>Technical Skills</h2>
-  <div class="skills">
-    <div class="skill-label">Backend Development</div>
-    <div>Golang, Gin, Node.js, Express.js, PHP, Laravel, RESTful APIs, System Architecture</div>
-
-    <div class="skill-label">Database</div>
-    <div>PostgreSQL, MySQL, MongoDB, Redis, Database Design & Data Modeling</div>
-
-    <div class="skill-label">Cloud & Infrastructure</div>
-    <div>AWS EC2, Linux, Nginx, Domain Configuration, SSL Certificates, Application Deployment</div>
-
-    <div class="skill-label">DevOps & Tools</div>
-    <div>Docker, Git, GitHub Actions, CI/CD, Infisical</div>
-
-    <div class="skill-label">Messaging</div>
-    <div>RabbitMQ</div>
-
-    <div class="skill-label">Third-party Integrations</div>
-    <div>Payment APIs (Stripe, Paddle, Amazon Payment Services), Firebase, Postmark, GetStream, CryptoNews, bot9, Twilio, MSG91</div>
-
-    <div class="skill-label">Additional</div>
-    <div>React.js, React Native, PostHog, AWS CloudWatch, Production Troubleshooting & Maintenance</div>
-  </div>
+  <ul class="skills-list">
+    <li><strong>Programming Language:</strong> Go (Golang)</li>
+    <li><strong>Additional Languages:</strong> PHP (Laravel), Python, Node.js (Express)</li>
+    <li><strong>Backend Framework & ORM:</strong> Gin, GORM</li>
+    <li><strong>Database & Caching:</strong> PostgreSQL, Redis</li>
+    <li><strong>API Development:</strong> REST API, Swagger/OpenAPI, JWT, Firebase Authentication, Firebase OTP, Casbin RBAC</li>
+    <li><strong>Payment Integration:</strong> Stripe, Paddle, Payfort/Amazon Payment Services (APS)</li>
+    <li><strong>Message Broker:</strong> RabbitMQ (delayed-message exchange, dead-letter queues, retries)</li>
+    <li><strong>Third-Party Integration:</strong> Firebase (FCM), Twilio, MSG91, Postmark, Google Calendar API</li>
+    <li><strong>AI & LLM Integration:</strong> Ollama, OpenRouter</li>
+    <li><strong>Cloud Infrastructure:</strong> AWS (EC2, RDS, S3), Firebase</li>
+    <li><strong>DevOps & Deployment:</strong> Docker, GitHub Actions, Nginx, Certbot/SSL, Infisical, CI/CD, Deployment Scripting</li>
+    <li><strong>Background Jobs & Scheduling:</strong> robfig/cron, Cron Jobs</li>
+    <li><strong>Testing:</strong> Unit Testing, Testcontainers, Mockery, Testify</li>
+    <li><strong>Monitoring & Observability:</strong> OpenTelemetry</li>
+    <li><strong>Document Processing:</strong> Excelize, PDF Microservices</li>
+    <li><strong>Version Control:</strong> Git, GitHub</li>
+  </ul>
 </section>
 
-<section>
+<section id="experience">
   <h2>Professional Experience</h2>
 
   <div class="entry">
-    <h3>Software Engineer — GrowSocials.ai</h3>
-    <div class="meta">November 2025 – November 2026</div>
-    <ul>
-      <li>
-        Contributed to the development and maintenance of an AI-powered
-        LinkedIn engagement and B2B lead generation platform.
-      </li>
-      <li>
-        Developed backend functionality supporting LinkedIn engagement
-        workflows and lead generation features.
-      </li>
-      <li>
-        Worked on backend implementation and product improvements
-        based on business and technical requirements.
-      </li>
-    </ul>
+    <div class="entry-start">
+      <h3>Software Engineer - GrowSocials.ai</h3>
+      <div class="meta">November 2025 - November 2026</div>
+
+      <div class="sub-project">
+        <h4>GrowReach - LinkedIn Engagement and B2B Lead Generation
+          <a class="project-link" href="https://growreach.app/">growreach.app</a></h4>
+      <p class="project-desc">
+        LinkedIn automation SaaS featuring AI commenting, reactions,
+        connection invitations, lead scoring, post scheduling, and
+        unified inbox.
+      </p>
+      <ul>
+        <li>
+          Developed the backend using Go (Gin, GORM, PostgreSQL) with a
+          layered monolith architecture, manual dependency injection, and
+          graceful shutdown.
+        </li>
+        <li>
+          Built REST APIs with JWT authentication and workspace-scoped
+          multi-tenancy, including granular middleware (JWT, workspace
+          token, API-key verification) exposed to the web frontend, RPA
+          agents, and n8n automation workflows via webhooks.
+        </li>
+        <li>
+          Designed an event-driven pipeline using RabbitMQ
+          (delayed-message exchange) with 7+ queues for AI comment
+          generation, reactions, connection invitations, and lead scoring,
+          including dead-letter queues, exponential-backoff retries,
+          worker pools, and automatic reconnection.
+        </li>
+        <li>
+          Integrated LLM-powered automation (self-hosted Ollama with
+          OpenRouter fallback) through per-use-case AI agents, dynamic
+          prompt templates, and per-workspace AI credit quota enforcement
+          with cost tracking.
+        </li>
+        <li>
+          Implemented Stripe billing (subscriptions, add-ons, invoices,
+          webhooks) and lifetime-deal code redemption, including a
+          plan-downgrade quota guard flow.
+        </li>
+        <li>
+          Applied Go concurrency patterns across the system: fan-out
+          goroutine execution with sync.WaitGroup for per-workspace
+          automation triggers, channel-based worker pools (10 workers per
+          queue) for RabbitMQ message processing, async fire-and-forget
+          handlers for non-blocking API responses, a channel-based mailer
+          for non-blocking email delivery, and per-entity mutex-based
+          synchronization for idempotent publishing and API
+          rate-limiting - all coordinated through graceful shutdown.
+        </li>
+        <li>
+          Developed scheduled cron jobs (robfig/cron) for automation
+          triggers, KPI snapshots, engagement polling, data cleanup, and
+          quota resets.
+        </li>
+        <li>
+          Wrote service-layer unit tests with mockery/testify, maintained
+          Swagger API documentation, and kept CI/CD (GitHub Actions:
+          testing with coverage + automated deploys) green.
+        </li>
+        <li>
+          Provisioned and managed AWS EC2 production infrastructure:
+          security group configuration, Nginx reverse proxy, custom domain
+          integration, and SSL certificates with Let's Encrypt (Certbot)
+          with auto-renewal, deploying services via Docker/Docker Compose
+          (API, PostgreSQL, RabbitMQ, Ollama).
+        </li>
+      </ul>
+      <div class="meta">Technology: Go, Gin, GORM, PostgreSQL, RabbitMQ, Stripe, JWT, LLM (Ollama/OpenRouter), AWS EC2, Nginx, Certbot/SSL, Docker, GitHub Actions, Swagger</div>
+    </div>
+    </div>
   </div>
 
   <div class="entry">
-    <h3>Full Stack Engineer — 10Xers Labs</h3>
-    <div class="meta">August 2022 – April 2026 | Singapore</div>
-    <ul>
-      <li>
-        Contributed to software architecture planning and technical
-        implementation for new project requirements.
-      </li>
-      <li>
-        Developed and maintained backend and frontend application
-        components based on product requirements.
-      </li>
-      <li>
-        Collaborated with project managers to translate business
-        requirements into functional software features.
-      </li>
-      <li>
-        Maintained existing applications, troubleshot issues, and
-        delivered feature improvements across projects.
-      </li>
-    </ul>
+    <div class="entry-start">
+    <h3>Fullstack Engineer - 10xers Labs</h3>
+    <div class="meta">August 2022 - April 2026 | Singapore</div>
+
+    <div class="sub-project">
+      <h4>Ajerly Car Rental - Car Rental Marketplace
+        <a class="project-link" href="https://ajerlycarrental.com/">ajerlycarrental.com</a></h4>
+      <p class="project-desc">
+        Car rental marketplace connecting customers with vehicle rental
+        providers in Saudi Arabia.
+      </p>
+      <ul>
+        <li>
+          Designed and built 3 Go (Gin) microservices - admin, customer,
+          and vendor backends - plus a shared library (ajerlee-common) as
+          a single source of truth: GORM domain models, enums, a unified
+          error framework, pagination & Postgres full-text search helpers,
+          and reusable middlewares (CORS, sliding-window rate limiter).
+        </li>
+        <li>
+          Customer-facing API: booking with installments, payments via
+          Amazon Payment Services/Payfort (webhook signature verification,
+          saved cards, payment history), reviews, promo codes, geo/search,
+          and multi-channel notifications (Firebase FCM, Postmark, MSG91).
+        </li>
+        <li>
+          Vendor-facing API: showroom & car inventory management for
+          dealers, RBAC roles, PDF invoicing, earnings/additional-charge
+          reports, Excel import/export, and AWS S3 uploads.
+        </li>
+        <li>
+          Admin API: vendor/customer/booking/vendor-payment management,
+          promo codes, a reporting dashboard, WASL (Saudi vehicle
+          registry) integration, and scheduled jobs (robfig/cron) for
+          document expiry & booking events.
+        </li>
+        <li>
+          Built event-driven workflows with RabbitMQ, including a
+          delayed-message exchange for scheduled booking/payment events
+          (installed & configured the plugin and broker).
+        </li>
+        <li>
+          Integrated observability: OpenTelemetry distributed tracing (Gin
+          + GORM instrumentation, OTLP collector), structured JSON logging
+          with trace correlation, and Swagger API docs.
+        </li>
+        <li>
+          Set up infrastructure & CI/CD from scratch: Docker multi-stage
+          builds, GitHub Actions deploy pipelines with Infisical (OIDC)
+          secret management, and SSH-based deployment to AWS EC2 via
+          Docker Compose (isolated staging/prod) with RDS PostgreSQL.
+        </li>
+      </ul>
+      <div class="meta">Technology: Go, Gin, PostgreSQL, GORM, RabbitMQ, Redis, OpenTelemetry, Docker, GitHub Actions, Infisical, AWS (EC2, RDS, S3), Firebase, Payfort/APS, Swagger</div>
+    </div>
+    </div>
+
+    <div class="sub-project">
+      <h4>Jasmine Trades - B2B International Trade Platform
+        <a class="project-link" href="https://www.jasminetrades.com/">jasminetrades.com</a></h4>
+      <p class="project-desc">
+        B2B platform facilitating international trades, offers, and
+        logistics, serving web and mobile frontends.
+      </p>
+      <ul>
+        <li>
+          Developed the backend using Go (Gin, GORM, PostgreSQL) with a
+          layered architecture (handlers to services to data layer),
+          exposing APIs and Swagger documentation.
+        </li>
+        <li>
+          Built the core trade lifecycle APIs: trade creation and
+          step/status management, buyer offers with Incoterms (DDP) and
+          partial purchase options, advance payments, proforma invoice &
+          artwork approval flows, and freight cost update requests
+          triggered to buyer and seller via email.
+        </li>
+        <li>
+          Implemented logistics and shipment features: logistic facilities
+          and destinations, container type CRUD, multiple-destination
+          shipment tracking, and shipped-container calculation per trade.
+        </li>
+        <li>
+          Integrated third-party services: Postmark email delivery with
+          mustache-based templating (10+ workflows: user invitations,
+          verification codes, payment and freight cost notifications),
+          Firebase Cloud Messaging push notifications, and document
+          generation for merged trade documents (Sales Contract &
+          Proforma Invoice) via PDF Turtle and Stirling PDF microservices.
+        </li>
+        <li>
+          Built file storage on AWS S3, including bulk migration of legacy
+          Google Drive links to S3, and handled Excel-based data workflows
+          (bulk product import, report export) using excelize.
+        </li>
+        <li>
+          Developed user management modules (registration, invitation
+          flows from website and admin dashboard, role association, and
+          company profile handling), scheduled cron jobs (robfig/cron) for
+          trade ticket processing and data automation, plus one-off
+          migration/setup scripts (bulk imports via importer CLI, seed
+          payloads).
+        </li>
+        <li>
+          Supported CI/CD (GitHub Actions) deploying to AWS environments
+          via SSH with Infisical-managed secrets, run through
+          Docker/docker-compose.
+        </li>
+      </ul>
+      <div class="meta">Technology: Go, Gin, GORM, PostgreSQL, JWT, REST API, Swagger/OpenAPI, AWS S3, Postmark, Firebase, PDF Microservices, Docker, GitHub Actions, Infisical, robfig/cron, Excelize</div>
+    </div>
+
+    <div class="sub-project">
+      <h4>GrowEasy Salon - Salon Management SaaS
+        <a class="project-link"
+           href="https://play.google.com/store/apps/details?id=groweasy.salon.business&hl=id">
+           play.google.com
+        </a></h4>
+      <p class="project-desc">
+        Multi-tenant salon management SaaS covering booking, POS,
+        inventory, memberships, and loyalty.
+      </p>
+      <ul>
+        <li>
+          Developed the backend using Go (Gin, GORM, PostgreSQL) with a
+          layered monolith architecture (handlers to services to data
+          actions) and manual dependency injection.
+        </li>
+        <li>
+          Built REST APIs serving the admin dashboard, customer booking
+          portal, and mobile apps, secured by granular middleware (auth
+          token, customer auth, store verification, API/store access-level
+          checks) with Casbin RBAC policies and store-scoped multi-tenancy
+          keyed by store external IDs.
+        </li>
+        <li>
+          Implemented multi-gateway payment processing: Stripe Connect
+          (account onboarding, payment intents, payouts, webhooks) and
+          multiple payment methods (cash, credit/debit card, bank
+          transfer) unified behind a payment-provider map, plus online
+          payment fee calculation.
+        </li>
+        <li>
+          Built Paddle-powered billing (subscriptions, add-ons,
+          customer/business/transaction flows, webhook signature
+          verification) with subscription-history tracking, store
+          permissions, and a feature-validation service enforcing
+          plan-based feature and quota guards.
+        </li>
+        <li>
+          Leveraged Go concurrency (goroutines + sync.WaitGroup) for
+          non-blocking async processing: parallel Google Calendar event
+          fan-out on OAuth callbacks, fire-and-forget bulk order imports
+          (Fresha/Treatwell Excel/CSV), Stripe subdomain registration
+          across payment credentials, and Twilio usage billing.
+        </li>
+        <li>
+          Developed end-to-end order lifecycle domains:
+          service/package/membership/product/gift-card orders with cart,
+          promotions, coupons, and loyalty points - including taxation and
+          invoicing integrations (Billingo, PDF invoice generation) and
+          Google Calendar sync via OAuth with push-notification webhooks.
+        </li>
+        <li>
+          Integrated multi-channel communications: Postmark email, MSG91
+          SMS, Twilio (messaging, status callbacks, usage billing),
+          WhatsApp, and Firebase push notifications, driven by
+          per-organization email/SMS templates and automated
+          review/reminder flows.
+        </li>
+        <li>
+          Developed scheduled cron jobs (robfig/cron with
+          SkipIfStillRunning) for appointment reminders (email/SMS 24h
+          before), order auto-cancellation, membership/package/loyalty/
+          gift-card expiry and renewal, SMS-quota notifications, and
+          marketing-automation triggers for inactive customers.
+        </li>
+        <li>
+          Wrote 60+ service-layer unit test files with mockery/testify,
+          including testcontainers-based integration tests; CI pipelines
+          (GitHub Actions) run tests with coverage reports delivered to
+          Mattermost, gate deployments, and alert on failure.
+        </li>
+        <li>
+          Provisioned and managed AWS EC2 production infrastructure:
+          security group configuration, Nginx reverse proxy, custom domain
+          integration, and SSL certificates with Let's Encrypt (Certbot)
+          with auto-renewal; designed the containerized deployment
+          pipeline (Alpine-based minimal Docker images published to Docker
+          Hub, deployed via docker-compose over SSH) with separate GitHub
+          Actions release flows for demo, staging, and production.
+        </li>
+      </ul>
+      <div class="meta">Technology: Go, Gin, GORM, PostgreSQL, Stripe, Paddle, Casbin RBAC, JWT, Twilio, MSG91, Postmark, Firebase, Google Calendar API, AWS S3, Docker, GitHub Actions, Swagger, Testcontainers, mockery/testify</div>
+    </div>
+
+    <div class="sub-project">
+      <h4>Jumlaty - Grocery Delivery E-commerce Platform
+        <a class="project-link"
+           href="https://play.google.com/store/apps/details?id=com.appetito.appetitopro">
+           play.google.com
+        </a></h4>
+      <p class="project-desc">
+        Grocery delivery e-commerce platform serving a customer mobile
+        app and an admin catalog dashboard.
+      </p>
+      <ul>
+        <li>
+          Developed the backend using Go (Gin, GORM, PostgreSQL) with a
+          layered monolith architecture (handlers to services to data access
+          layer), manual dependency injection, and Viper-based
+          configuration.
+        </li>
+        <li>
+          Built REST APIs for catalog management (products, brands,
+          categories, banners, zones, serviceable areas, delivery slots),
+          cart/checkout, orders, user profiles, and feedback - with
+          granular middleware: customer/admin token verification,
+          reCAPTCHA validation, and Firebase phone-auth OTP login
+          delivered via Unifonic/Twilio SMS.
+        </li>
+        <li>
+          Designed a promotion engine using a strategy-pattern discount
+          provider map (flat-value, product-category, referral, and
+          cashback coupons), integrating referral credits, cashback
+          payouts, and free-credit expiry into the checkout flow with
+          wallet top-ups.
+        </li>
+      </ul>
+      <div class="meta">Technology: Go, Gin, GORM, PostgreSQL, JWT/Firebase OTP auth, AWS S3, robfig/cron, Swagger, mockery/testify, AWS EC2</div>
+    </div>
+
+    <div class="sub-project">
+      <h4>Uberdoctor - Home-Care Telemedicine SaaS
+        <a class="project-link"
+           href="https://play.google.com/store/apps/details?id=com.uberdoctors.medicalstaff">
+           play.google.com
+        </a></h4>
+      <p class="project-desc">
+        Telemedicine platform connecting patients with doctors and nurses
+        for home-visit consultations.
+      </p>
+      <ul>
+        <li>
+          Developed the backend using Go (Gin, GORM, PostgreSQL) with a
+          layered monolith architecture (handlers to services to data-access
+          layer) and manual dependency injection.
+        </li>
+        <li>
+          Built REST APIs serving three client domains (admin web
+          dashboard, patient app, medical staff app), each with its own
+          route group and role-scoped auth middleware - admin JWT sessions
+          plus Firebase token verification - with CORS and consistent
+          response utilities.
+        </li>
+        <li>
+          Implemented the end-to-end appointment lifecycle: doctor
+          schedule/timeslot management, booking with reschedule/cancellation rules, in-visit medical records (BP, BMI, SpO2,
+          diagnosis, allergies), medicine prescriptions and medicine
+          orders, sick-leave certificate uploads, and multi-stage status
+          workflows synchronized to patient, doctor, and admin via
+          notifications.
+        </li>
+        <li>
+          Built treatment/package-order flows including multi-item order
+          composition, nurse assignment, treatment report uploads, and
+          follow-up tracking.
+        </li>
+        <li>
+          Integrated Stripe payments (PaymentIntent, saved cards with
+          conditional card-saving, customer management).
+        </li>
+        <li>
+          Built notification pipelines driving FCM push notifications with
+          deep links (uberdoctors://, uberdoctorstaff://) and 20+ Postmark
+          transactional email templates covering appointment,
+          package-order, and account-approval events.
+        </li>
+        <li>
+          Developed scheduled cron jobs (robfig/cron) to auto-cancel
+          unpaid appointment and package orders after payment timeout
+          windows.
+        </li>
+        <li>
+          Implemented secure file uploads to AWS S3 with file-type
+          whitelisting and AES encryption for sensitive data.
+        </li>
+      </ul>
+      <div class="meta">Technology: Go, Gin, GORM, PostgreSQL, Stripe, Firebase (Auth/FCM), Postmark, AWS (EC2/S3), Nginx, Certbot/SSL, Docker</div>
+    </div>
+
+    <div class="sub-project">
+      <h4>Khaleeji
+        <a class="project-link"
+           href="https://play.google.com/store/apps/details?id=vip.khaleeji.community">
+           play.google.com
+        </a></h4>
+      <p class="project-desc">
+        Community platform for cryptocurrency enthusiasts, featuring
+        social feeds and community interactions.
+      </p>
+      <ul>
+        <li>Integrated GetStream for chat and social feed functionality.</li>
+        <li>Integrated CryptoNews content services.</li>
+        <li>Integrated Postmark for email services.</li>
+        <li>Developed backend functionality for user profiles and feed management.</li>
+        <li>Implemented reporting and blocking features for users and feed content.</li>
+      </ul>
+      <div class="meta">Technology: Go, GetStream, CryptoNews API, Postmark</div>
+    </div>
   </div>
 
   <div class="entry">
-    <h3>Electronic Data Processing Auditor (IT Support) — PT Indomarco Prismatama</h3>
-    <div class="meta">April 2019 – May 2022 | Praya, West Nusa Tenggara</div>
+    <h3>Electronic Data Processing Auditor (IT Support) - PT Indomarco Prismatama</h3>
+    <div class="meta">April 2019 - May 2022 | Praya, West Nusa Tenggara</div>
     <ul>
       <li>
         Provided hardware and software troubleshooting and technical
@@ -183,8 +525,8 @@ li { margin-bottom: 3px; }
   </div>
 
   <div class="entry">
-    <h3>Admin Service — PT Berlian Cahaya Bima</h3>
-    <div class="meta">2018 – 2019 | West Nusa Tenggara</div>
+    <h3>Admin Service - PT Berlian Cahaya Bima</h3>
+    <div class="meta">2018 - 2019 | West Nusa Tenggara</div>
     <ul>
       <li>Processed vehicle damage claims and related administration.</li>
       <li>Coordinated mechanic training schedules and purchase requests.</li>
@@ -192,8 +534,8 @@ li { margin-bottom: 3px; }
   </div>
 
   <div class="entry">
-    <h3>IT Support — Universitas Islam Al-Azhar</h3>
-    <div class="meta">2017 – 2018 | Mataram, West Nusa Tenggara</div>
+    <h3>IT Support - Universitas Islam Al-Azhar</h3>
+    <div class="meta">2017 - 2018 | Mataram, West Nusa Tenggara</div>
     <ul>
       <li>Provided computer troubleshooting and technical support.</li>
       <li>Assisted with university website maintenance and content updates.</li>
@@ -202,238 +544,14 @@ li { margin-bottom: 3px; }
 </section>
 
 <section>
-  <h2>Selected Projects</h2>
-  <div class="meta">Backend development using Golang</div>
-
-  <div class="project">
-    <h3>GrowReach</h3>
-    <a class="project-link" href="https://growreach.app/">Website</a>
-    <p class="project-desc">
-      AI-powered B2B lead generation and LinkedIn automation platform
-      featuring AI commenting, lead sequencing, post scheduling,
-      and unified inbox.
-    </p>
-    <ul>
-      <li>
-        Designed the backend architecture and built the platform
-        from the ground up using Golang.
-      </li>
-      <li>
-        Developed backend services for AI-powered commenting,
-        lead sequencing, post scheduling, and unified inbox.
-      </li>
-      <li>
-        Designed database schemas, data models, and RESTful APIs to support
-        the platform's business requirements.
-      </li>
-      <li>Integrated Stripe to handle all subscription payment processes.</li>
-      <li>Integrated bot9 for the customer service chatbot.</li>
-      <li>Integrated Postmark for email services.</li>
-      <li>
-        Set up GitHub Actions CI/CD for Docker-based deployment, with
-        secrets managed through Infisical.
-      </li>
-      <li>
-        Provisioned and configured AWS EC2 infrastructure and managed
-        application deployment.
-      </li>
-      <li>
-        Configured domain integration, Nginx reverse proxy, and
-        SSL certificates for production.
-      </li>
-      <li>
-        Managed the backend engineering lifecycle from architecture
-        design through production release and maintenance.
-      </li>
-    </ul>
-    <div class="meta">Technology: Golang, Stripe, bot9, AWS EC2, Nginx, PostgreSQL</div>
-  </div>
-
-  <div class="project">
-    <h3>Ajerly Car Rental</h3>
-    <a class="project-link" href="https://ajerlycarrental.com/">Website</a>
-    <p class="project-desc">
-      Car rental marketplace connecting customers with vehicle rental
-      providers in Saudi Arabia.
-    </p>
-    <ul>
-      <li>
-        Designed the backend architecture and developed the system
-        from scratch using Golang.
-      </li>
-      <li>
-        Implemented backend services and business logic supporting
-        the car rental marketplace.
-      </li>
-      <li>Developed payment processing integration using Amazon Payment Services (PayFort).</li>
-      <li>Integrated MSG91 for SMS gateway services.</li>
-      <li>Integrated Postmark for email services.</li>
-      <li>
-        Set up GitHub Actions CI/CD for Docker-based deployment, with
-        secrets managed through Infisical.
-      </li>
-      <li>
-        Designed database structures and implemented data workflows
-        for application requirements.
-      </li>
-      <li>
-        Managed AWS EC2 server setup, domain integration, Nginx reverse
-        proxy, and SSL certificate configuration.
-      </li>
-      <li>
-        Handled end-to-end backend delivery, from architecture design
-        and development to production deployment and maintenance.
-      </li>
-    </ul>
-    <div class="meta">Technology: Golang, Amazon Payment Services (PayFort), MSG91, AWS EC2, Nginx</div>
-  </div>
-
-  <div class="project">
-    <h3>Jasmine Trades</h3>
-    <p class="project-desc">
-      Digital commodities marketplace modernizing global agricultural trade.
-    </p>
-    <ul>
-      <li>
-        Built the complete backend of the platform from the ground up
-        using Golang, serving its web and mobile applications.
-      </li>
-      <li>
-        Developed backend services and APIs for interactive trading
-        workflows, contract checklists, and user verification modules.
-      </li>
-      <li>
-        Designed PostgreSQL database schemas and models supporting
-        bilingual English/Arabic (LTR/RTL) content for international
-        trade participants.
-      </li>
-      <li>Integrated MSG91 for SMS gateway services in user verification.</li>
-      <li>Integrated Postmark for email services.</li>
-      <li>
-        Set up GitHub Actions CI/CD for Docker-based deployment, with
-        secrets managed through Infisical.
-      </li>
-      <li>
-        Managed end-to-end backend delivery and infrastructure, including
-        AWS EC2 provisioning, Nginx reverse proxy, domain configuration,
-        and SSL certificates.
-      </li>
-    </ul>
-    <div class="meta">Technology: Golang, PostgreSQL, MSG91, AWS EC2, Nginx</div>
-  </div>
-
-  <div class="project">
-    <h3>GrowEasy Salon</h3>
-    <a class="project-link"
-       href="https://play.google.com/store/apps/details?id=groweasy.salon.business&hl=id">
-       Google Play
-    </a>
-    <p class="project-desc">
-      Salon and beauty business management platform for appointment
-      booking, staff scheduling, and client management.
-    </p>
-    <ul>
-      <li>
-        Developed backend services supporting online appointment
-        booking and scheduling workflows.
-      </li>
-      <li>Integrated Paddle for the platform's SaaS subscription billing from salon businesses.</li>
-      <li>Integrated Twilio for SMS gateway services.</li>
-      <li>Integrated bot9 for the customer service chatbot.</li>
-      <li>Integrated Postmark for email services.</li>
-      <li>
-        Set up GitHub Actions CI/CD for Docker-based deployment, with
-        secrets managed through Infisical.
-      </li>
-      <li>
-        Implemented backend functionality for staff calendar
-        management and client profiles.
-      </li>
-      <li>
-        Built services supporting salon operations and service
-        management workflows.
-      </li>
-    </ul>
-    <div class="meta">Technology: Golang, Paddle, Twilio, bot9</div>
-  </div>
-
-  <div class="project">
-    <h3>Jumlaty</h3>
-    <a class="project-link"
-       href="https://play.google.com/store/apps/details?id=com.appetito.appetitopro">
-       Google Play
-    </a>
-    <p class="project-desc">
-      Procurement platform connecting professionals, restaurants,
-      cafes, and grocery stores with suppliers.
-    </p>
-    <ul>
-      <li>
-        Developed backend features for support configuration and
-        wallet or point transaction limits.
-      </li>
-      <li>Implemented bulk product updates through CSV uploads.</li>
-      <li>
-        Worked on authentication functionality, including
-        reCAPTCHA integration.
-      </li>
-      <li>Integrated Postmark for email services.</li>
-    </ul>
-    <div class="meta">Technology: Golang</div>
-  </div>
-
-  <div class="project">
-    <h3>UberDoctors</h3>
-    <a class="project-link"
-       href="https://play.google.com/store/apps/details?id=com.uberdoctors.medicalstaff">
-       Google Play
-    </a>
-    <p class="project-desc">
-      Healthcare platform connecting patients with doctors,
-      home nurses, and other healthcare professionals.
-    </p>
-    <ul>
-      <li>
-        Integrated Postmark for email notifications and Firebase
-        for push notifications.
-      </li>
-      <li>Integrated Stripe payment processing.</li>
-      <li>Developed product package and order management functionality.</li>
-      <li>Implemented automatic coupon application for first-time orders.</li>
-    </ul>
-    <div class="meta">Technology: Golang</div>
-  </div>
-
-  <div class="project">
-    <h3>Khaleeji</h3>
-    <a class="project-link"
-       href="https://play.google.com/store/apps/details?id=vip.khaleeji.community">
-       Google Play
-    </a>
-    <p class="project-desc">
-      Community platform for cryptocurrency enthusiasts, featuring
-      social feeds and community interactions.
-    </p>
-    <ul>
-      <li>Integrated GetStream for chat and social feed functionality.</li>
-      <li>Integrated CryptoNews content services.</li>
-      <li>Integrated Postmark for email services.</li>
-      <li>Developed backend functionality for user profiles and feed management.</li>
-      <li>Implemented reporting and blocking features for users and feed content.</li>
-    </ul>
-    <div class="meta">Technology: Golang</div>
-  </div>
-</section>
-
-<section>
   <h2>Education</h2>
   <div class="education">
-    <h3>Bachelor's Degree in Computer Science — University of Mataram</h3>
-    <div class="meta">2013 – 2017 | GPA: 3.31 / 4.00</div>
+    <h3>Bachelor's Degree in Computer Science - University of Mataram</h3>
+    <div class="meta">2013 - 2017 | GPA: 3.31 / 4.00</div>
   </div>
   <div class="education">
-    <h3>Fullstack JavaScript Immersive Bootcamp — Hacktiv8 Indonesia</h3>
-    <div class="meta">December 2021 – July 2022 | Jakarta, Indonesia</div>
+    <h3>Fullstack JavaScript Immersive Bootcamp - Hacktiv8 Indonesia</h3>
+    <div class="meta">December 2021 - July 2022 | Jakarta, Indonesia</div>
   </div>
 </section>
 
