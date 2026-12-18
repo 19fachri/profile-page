@@ -17,12 +17,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="theme-color"
-      content="#FAFAF9"
+      content="#F7F9FA"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#111111"
+      content="#0E151A"
       media="(prefers-color-scheme: dark)"
     />
     <script>
@@ -33,6 +33,10 @@
           (!stored && matchMedia('(prefers-color-scheme: dark)').matches)
         ) {
           document.documentElement.classList.add('dark')
+        }
+        var palette = localStorage.getItem('palette')
+        if (palette && palette !== 'navy') {
+          document.documentElement.setAttribute('data-palette', palette)
         }
       } catch (e) {}
     </script>

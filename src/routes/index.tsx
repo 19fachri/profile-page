@@ -1,10 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { HeroSection } from '@/components/sections/hero-section'
+import { StackTicker } from '@/components/sections/stack-ticker'
 import { AboutSection } from '@/components/sections/about-section'
-import { ExperienceSection } from '@/components/sections/experience-section'
-import { ExpertiseSection } from '@/components/sections/expertise-section'
+import { StatsBand } from '@/components/sections/stats-band'
 import { ProjectsSection } from '@/components/sections/projects-section'
+import { ExpertiseSection } from '@/components/sections/expertise-section'
 import { ApproachSection } from '@/components/sections/approach-section'
 import { AiDevelopmentSection } from '@/components/sections/ai-development-section'
 import { LearningSection } from '@/components/sections/learning-section'
@@ -16,10 +17,11 @@ function Home() {
   return (
     <>
       <HeroSection />
+      <StackTicker />
       <AboutSection />
-      <ExperienceSection />
-      <ExpertiseSection />
+      <StatsBand />
       <ProjectsSection />
+      <ExpertiseSection />
       <ApproachSection />
       <AiDevelopmentSection />
       <LearningSection />

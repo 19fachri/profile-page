@@ -32,7 +32,7 @@ export function ContactSection() {
       <div className="mx-auto w-full max-w-6xl px-6 py-20 md:px-10 md:py-28">
         <Reveal>
           <SectionHeader
-            index="07"
+            index="06"
             label="Let's connect"
             title="Have a project in mind? Let's build something meaningful."
             description="I'm always interested in connecting with people, exploring interesting engineering challenges, and discussing opportunities to build impactful software."

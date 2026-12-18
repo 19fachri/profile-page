@@ -11,7 +11,11 @@ function delay(value: number): CSSProperties {
 
 export function HeroSection() {
   return (
-    <section id="home" aria-label="Introduction">
+    <section id="home" aria-label="Introduction" className="relative">
+      <div
+        aria-hidden="true"
+        className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[480px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+      />
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
         <div className="grid gap-14 pt-16 md:pt-24 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-8">
@@ -26,10 +30,18 @@ export function HeroSection() {
               className="rise mt-8 text-balance text-[clamp(2.5rem,6vw,4.75rem)] font-[600] leading-[1.04] tracking-[-0.03em]"
               style={delay(100)}
             >
-              Building Reliable Software Systems,
+              Building{' '}
+              <em className="font-display text-[1.08em] font-normal italic">
+                Reliable
+              </em>{' '}
+              Software Systems,
               <span className="text-muted-foreground">
                 {' '}
-                From Architecture to Production.
+                From Architecture to{' '}
+                <em className="font-display text-[1.08em] font-normal italic">
+                  Production
+                </em>
+                .
               </span>
             </h1>
             <p

@@ -8,9 +8,8 @@ import { cn } from 'cn'
 
 const NAV_LINKS = [
   { id: 'about', href: '#about', label: 'About' },
-  { id: 'experience', href: '#experience', label: 'Experience' },
-  { id: 'expertise', href: '#expertise', label: 'Expertise' },
   { id: 'work', href: '#work', label: 'Work' },
+  { id: 'expertise', href: '#expertise', label: 'Expertise' },
   { id: 'approach', href: '#approach', label: 'Approach' },
   { id: 'contact', href: '#contact', label: 'Contact' },
 ] as const

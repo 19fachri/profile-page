@@ -8,7 +8,7 @@ export function ApproachSection() {
       <div className="mx-auto w-full max-w-6xl px-6 py-20 md:px-10 md:py-28">
         <Reveal>
           <SectionHeader
-            index="05"
+            index="04"
             label="Engineering approach"
             title="From understanding the problem to maintaining production systems."
           />

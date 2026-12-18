@@ -7,6 +7,7 @@ import '../styles.css'
 
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
+import { PaletteSwitcher } from '@/components/layout/palette-switcher'
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -26,6 +27,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <PaletteSwitcher />
       {import.meta.env.DEV ? (
         <TanStackDevtools
           config={{

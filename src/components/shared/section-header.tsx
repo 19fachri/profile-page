@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cn } from 'cn'
 
 interface SectionHeaderProps {
   index: string
@@ -16,8 +17,14 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div className={className}>
-      <div className="grid gap-6 md:grid-cols-12">
+    <div className={cn('relative', className)}>
+      <span
+        aria-hidden="true"
+        className="numeral-outline pointer-events-none absolute -top-8 right-0 select-none font-mono text-[4.5rem] leading-none font-[650] tracking-tight sm:block md:-top-14 md:text-[9rem]"
+      >
+        {index}
+      </span>
+      <div className="relative grid gap-6 md:grid-cols-12">
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground md:col-span-3">
           <span className="text-brand">{index}</span>
           <span className="mx-2.5">—</span>
